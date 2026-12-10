@@ -741,11 +741,21 @@
 
     z-index: 30;
 
-    left: 14px;
+    left: 8px;
 
-    right: 14px;
+    right: 8px;
 
-    bottom: 180px;
+    bottom: 8px;
+
+    box-sizing: border-box;
+
+    max-height: calc(100% - 16px);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    overflow-wrap: anywhere;
 
     padding: 14px;
 
@@ -816,7 +826,7 @@
     display: grid;
 
     grid-template-columns:
-        26px 1fr;
+        26px minmax(0, 1fr);
 
     align-items: start;
 

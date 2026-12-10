@@ -151,6 +151,15 @@ export function crearGameCard(
 
             </div>
 
+            <div
+                class="reaction-detail"
+                data-reaction-detail
+                role="region"
+                aria-label="Reacciones del grupo"
+                tabindex="0"
+                hidden>
+            </div>
+
         </div>
 
         <div class="game-score">
@@ -267,13 +276,6 @@ export function crearGameCard(
             </button>
 
         </div>
-
-        <div
-            class="reaction-detail"
-            data-reaction-detail
-            hidden>
-        </div>
-
 
         <footer class="game-card-footer">
 

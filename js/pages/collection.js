@@ -18,9 +18,9 @@ import {
 
 import {
     crearGameCard
-} from "../components/game-card.js";
+} from "../components/game-card.js?v=20261209-2";
 
-import { inicializarMesas } from "../components/tables.js";
+import { inicializarMesas } from "../components/tables.js?v=20261209-2";
 
 let abrirMesas;
 

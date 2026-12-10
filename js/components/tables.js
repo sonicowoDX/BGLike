@@ -207,6 +207,21 @@ export function inicializarMesas(session, obtenerJuegos) {
         }, 15000);
     }
     dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    let pointerStartedOutside = false;
+    function outsideDialog(event) {
+        const bounds = dialog.getBoundingClientRect();
+        return event.clientX < bounds.left || event.clientX > bounds.right
+            || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    }
+    dialog.addEventListener("pointerdown", event => {
+        pointerStartedOutside = event.target === dialog && outsideDialog(event);
+    });
+    dialog.addEventListener("click", event => {
+        if (pointerStartedOutside && event.target === dialog && outsideDialog(event)) {
+            dialog.close();
+        }
+        pointerStartedOutside = false;
+    });
     dialog.addEventListener("close", () => clearInterval(refreshTimer));
     document.getElementById("btnViewTables").addEventListener("click", () => open());
     return open;
