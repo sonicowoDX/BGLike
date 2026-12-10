@@ -669,13 +669,24 @@ function inicializarEventos(
         );
 
 
+    document.getElementById("btnSelectOnlyMe").addEventListener(
+        "click",
+        function () {
+            selectedPlayerIds = new Set([Number(session.userId)]);
+            actualizarEstadoBotonesJugadores();
+            actualizarMetricasYVista();
+        }
+    );
+
     btnSelectAllPlayers.addEventListener(
         "click",
         function () {
 
             selectedPlayerIds =
                 new Set(
-                    [Number(session.userId)]
+                    allUsers.map(
+                        user => Number(user.id)
+                    )
                 );
 
 
@@ -788,12 +799,7 @@ async function cargarJuegos(
 
             selectedPlayerIds =
                 new Set(
-                    allUsers.map(
-                        user =>
-                            Number(
-                                user.id
-                            )
-                    )
+                    [Number(session.userId)]
                 );
 
 
