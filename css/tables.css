@@ -1,0 +1,92 @@
+.view-tables-button,
+.add-to-table-button {
+    background: #166534;
+    color: #fff;
+    border: 1px solid #15803d;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.add-to-table-button {
+    margin: 12px;
+}
+
+.tables-dialog {
+    width: min(940px, calc(100% - 32px));
+    max-height: 88vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    color: var(--text-primary);
+    background: var(--surface-primary, #181825);
+}
+
+.tables-dialog::backdrop {
+    background: #000b;
+}
+
+.tables-header,
+.table-entry-actions,
+.tables-dialog form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tables-header h2 {
+    margin: 0;
+}
+
+.tables-dialog button,
+.tables-dialog input {
+    font: inherit;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-secondary, #28283b);
+    color: var(--text-primary);
+}
+
+.tables-dialog button,
+.tables-dialog summary {
+    cursor: pointer;
+}
+
+.tables-dialog button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.tables-dialog input {
+    width: 80px;
+}
+
+.tables-dialog details {
+    margin: 16px 0;
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+}
+
+.table-summary,
+.table-entry {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.table-summary h3,
+.table-entry h4 {
+    margin: 0 0 10px;
+}

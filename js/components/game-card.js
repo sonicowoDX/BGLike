@@ -171,6 +171,10 @@ export function crearGameCard(
 
         </div>
 
+        <button type="button" class="add-to-table-button" data-add-to-table>
+            Agregar a una mesa
+        </button>
+
         <div class="game-actions">
 
             <button

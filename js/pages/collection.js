@@ -20,6 +20,10 @@ import {
     crearGameCard
 } from "../components/game-card.js";
 
+import { inicializarMesas } from "../components/tables.js";
+
+let abrirMesas;
+
 import {
     obtenerUsuariosColeccion
 } from "../services/users.service.js";
@@ -95,6 +99,8 @@ document.addEventListener(
 
         currentSession =
             session;
+
+        abrirMesas = inicializarMesas(session);
 
 
         cargarEncabezado(
@@ -1544,6 +1550,8 @@ function renderJuegos(
             crearGameCard(
                 game
             );
+
+        card.querySelector("[data-add-to-table]").addEventListener("click", () => abrirMesas(game));
 
 
         inicializarReaccionesCarta(
