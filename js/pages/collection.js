@@ -675,12 +675,7 @@ function inicializarEventos(
 
             selectedPlayerIds =
                 new Set(
-                    allUsers.map(
-                        user =>
-                            Number(
-                                user.id
-                            )
-                    )
+                    [Number(session.userId)]
                 );
 
 
@@ -2101,7 +2096,15 @@ function renderFiltrosJugadores() {
 
 
         button.className =
-            "player-filter-button active";
+            "player-filter-button";
+
+        const selected =
+            selectedPlayerIds.has(userId);
+
+        button.classList.toggle(
+            "active",
+            selected
+        );
 
 
         if (
@@ -2125,7 +2128,7 @@ function renderFiltrosJugadores() {
 
         button.setAttribute(
             "aria-pressed",
-            "true"
+            String(selected)
         );
 
 
