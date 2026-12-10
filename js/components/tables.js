@@ -1,6 +1,6 @@
 import { gestionarMesas } from "../services/tables.service.js";
 
-export function inicializarMesas(session) {
+export function inicializarMesas(session, obtenerJuegos) {
     const dialog = document.createElement("dialog");
     dialog.className = "tables-dialog";
     dialog.setAttribute("aria-labelledby", "tablesTitle");
@@ -34,6 +34,30 @@ export function inicializarMesas(session) {
         node.type = "button";
         node.addEventListener("click", action);
         return node;
+    }
+
+    function cover(entry) {
+        const frame = element("div", undefined, "table-cover");
+        const placeholder = () => {
+            const empty = element("div", undefined, "table-cover-placeholder");
+            const dice = element("span", "🎲");
+            dice.setAttribute("aria-hidden", "true");
+            empty.append(dice, element("small", entry ? "Sin imagen" : "Mesa sin juegos"));
+            frame.replaceChildren(empty);
+        };
+        const game = entry && obtenerJuegos().find(game => Number(game.id) === Number(entry.game));
+        const url = String(game?.image_url ?? "").trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+            placeholder();
+            return frame;
+        }
+        const image = element("img");
+        image.alt = entry.name;
+        image.loading = "lazy";
+        image.addEventListener("error", placeholder, {once: true});
+        image.src = url;
+        frame.append(image);
+        return frame;
     }
 
     function duration(minutes) {
@@ -108,7 +132,16 @@ export function inicializarMesas(session) {
         for (let number = 1; number <= state.count; number++) {
             const entries = state.entries.filter(entry => entry.table === number);
             const card = element("section", undefined, "table-summary");
+            const collage = element("div", undefined, "table-collage");
+            const previews = entries.slice(0, 4);
+            collage.dataset.count = String(previews.length || 1);
+            if (previews.length) {
+                previews.forEach(entry => collage.append(cover(entry)));
+            } else {
+                collage.append(cover(null));
+            }
             card.append(
+                collage,
                 element("h3", `Mesa ${number}`),
                 element("p", `${entries.length} juegos · ${estimate(entries)}`)
             );
@@ -133,7 +166,8 @@ export function inicializarMesas(session) {
             const card = element("article", undefined, "table-entry");
             const joined = entry.members.some(member => Number(member.id) === session.userId);
             const full = Number(entry.capacity) > 0 && entry.members.length >= Number(entry.capacity);
-            card.append(
+            const info = element("div", undefined, "table-entry-info");
+            info.append(
                 element("h4", `${index + 1}. ${entry.name}`),
                 element("p", `Duración estimada · ${estimate([entry])}`),
                 element("p", index === 0 ? "Primero en la cola" : `Espera estimada · ${estimate(entries.slice(0, index))}`),
@@ -145,12 +179,15 @@ export function inicializarMesas(session) {
                 load(joined ? "leave" : "join", {entry: entry.id});
             });
             join.disabled = full && !joined;
-            actions.append(join, button("Terminar juego", () => {
+            join.className = joined ? "table-leave-button" : "table-join-button";
+            const finish = button("Terminar juego", () => {
                 if (window.confirm(`¿Retirar «${entry.name}» de la cola de la mesa ${selectedTable}?`)) {
                     load("finish", {entry: entry.id});
                 }
-            }));
-            card.append(actions);
+            });
+            finish.className = "table-finish-button";
+            actions.append(finish, join);
+            card.append(cover(entry), info, actions);
             queue.append(card);
         });
         content.append(queue);

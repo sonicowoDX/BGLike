@@ -100,7 +100,7 @@ document.addEventListener(
         currentSession =
             session;
 
-        abrirMesas = inicializarMesas(session);
+        abrirMesas = inicializarMesas(session, () => allGames);
 
 
         cargarEncabezado(

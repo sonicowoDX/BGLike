@@ -30,7 +30,6 @@
 }
 
 .tables-header,
-.table-entry-actions,
 .tables-dialog form {
     display: flex;
     align-items: center;
@@ -89,4 +88,119 @@
 .table-summary h3,
 .table-entry h4 {
     margin: 0 0 10px;
+}
+
+.table-entry {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+}
+
+.table-entry-info {
+    min-width: 0;
+}
+
+.table-entry-info p:last-child {
+    margin-bottom: 0;
+}
+
+.table-entry-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tables-dialog .table-finish-button,
+.tables-dialog .table-join-button {
+    background: #166534;
+    border-color: #15803d;
+    color: #fff;
+}
+
+.tables-dialog .table-leave-button {
+    background: #991b1b;
+    border-color: #b91c1c;
+    color: #fff;
+}
+
+.table-cover {
+    min-width: 0;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #111114;
+}
+
+.table-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.table-cover-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted, #a1a1aa);
+    background: radial-gradient(circle, #27272a, #111114);
+    text-align: center;
+}
+
+.table-cover-placeholder span {
+    font-size: 40px;
+}
+
+.table-collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 160px;
+    gap: 3px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    background: #111114;
+}
+
+.table-collage[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+.table-collage .table-cover {
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+}
+
+.table-collage[data-count="3"],
+.table-collage[data-count="4"] {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.table-collage[data-count="3"] .table-cover:first-child {
+    grid-row: span 2;
+}
+
+.table-collage .table-cover-placeholder span {
+    font-size: 28px;
+}
+
+@media (max-width: 600px) {
+    .table-entry {
+        grid-template-columns: 85px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+    }
+
+    .table-entry > .table-cover {
+        height: 110px;
+    }
+
+    .table-entry-actions {
+        grid-column: 1 / -1;
+    }
 }
