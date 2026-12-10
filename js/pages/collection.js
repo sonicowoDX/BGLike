@@ -20,7 +20,7 @@ import {
     crearGameCard
 } from "../components/game-card.js?v=20261209-2";
 
-import { inicializarMesas } from "../components/tables.js?v=20261209-2";
+import { inicializarMesas } from "../components/tables.js?v=20261209-5";
 
 let abrirMesas;
 

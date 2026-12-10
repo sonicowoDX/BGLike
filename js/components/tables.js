@@ -129,6 +129,7 @@ export function inicializarMesas(session, obtenerJuegos) {
         const occupied = new Set(state.entries.map(entry => entry.table)).size;
         content.append(element("p", `${occupied} de ${state.count} mesas con juegos programados`));
         const grid = element("div", undefined, "tables-grid");
+        let expandedCard = null;
         for (let number = 1; number <= state.count; number++) {
             const entries = state.entries.filter(entry => entry.table === number);
             const card = element("section", undefined, "table-summary");
@@ -145,19 +146,29 @@ export function inicializarMesas(session, obtenerJuegos) {
                 element("h3", `Mesa ${number}`),
                 element("p", `${entries.length} juegos · ${estimate(entries)}`)
             );
-            card.append(button(selectedGame ? "Agregar aquí" : "Ver juegos y participantes", () => {
-                selectedTable = number;
+            const viewButton = button(selectedGame ? "Agregar aquí" : "Ver juegos y participantes", () => {
                 if (selectedGame) {
+                    selectedTable = number;
                     load("add", {table: number, game: selectedGame.id, request: additionId});
                 } else {
+                    selectedTable = selectedTable === number ? null : number;
                     render();
                 }
-            }));
+            });
+            if (!selectedGame) {
+                const expanded = selectedTable === number;
+                viewButton.setAttribute("aria-expanded", String(expanded));
+                viewButton.setAttribute("aria-controls", "tableSchedule");
+                viewButton.className = "table-schedule-toggle";
+            }
+            card.append(viewButton);
             grid.append(card);
+            if (selectedTable === number) expandedCard = card;
         }
         content.append(grid);
         if (selectedTable === null) return;
         const queue = element("section", undefined, "table-queue");
+        queue.id = "tableSchedule";
         queue.append(element("h3", `Cronograma de la mesa ${selectedTable}`));
         queue.append(element("p", "La espera suma la duración de los juegos anteriores. Los tiempos se recalculan al retirar juegos."));
         const entries = state.entries.filter(entry => entry.table === selectedTable);
@@ -190,7 +201,7 @@ export function inicializarMesas(session, obtenerJuegos) {
             card.append(cover(entry), info, actions);
             queue.append(card);
         });
-        content.append(queue);
+        expandedCard.after(queue);
     }
 
     function open(game = null) {
